@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2>
+
+    Welcome,
+
+    {{ request.user.username }}
+
+</h2>
+
+<hr>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h5>
+
+            Profile Information
+
+        </h5>
+
+        <p>
+
+            <strong>Email:</strong>
+
+            {{ request.user.email }}
+
+        </p>
+
+        <p>
+
+            <strong>Display Name:</strong>
+
+            {{ profile.display_name }}
+
+        </p>
+
+        <p>
+
+            <strong>Seller Status:</strong>
+
+            {{ profile.get_seller_status_display }}
+
+        </p>
+
+    </div>
+
+</div>
+
+<br>
+
+<a
+    href="{% url 'accounts:profile-update' %}"
+    class="btn btn-primary">
+
+    Update Profile
+
+</a>
+
+<a
+    href="{% url 'accounts:seller-request' %}"
+    class="btn btn-warning">
+
+    Request Seller Approval
+
+</a>
+
+{% endblock %}
